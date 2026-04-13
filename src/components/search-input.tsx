@@ -1,0 +1,38 @@
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+
+export function SearchInput() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [value, setValue] = useState(searchParams.get("q") ?? "");
+
+  const handleSubmit = useCallback(
+    (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!value.trim()) return;
+
+      const params = new URLSearchParams(searchParams);
+      params.set("q", value.trim());
+      params.delete("page"); // 新しい検索でページをリセット
+      router.push(`?${params.toString()}`);
+    },
+    [value, searchParams, router],
+  );
+
+  return (
+    <form onSubmit={handleSubmit} className="flex gap-2">
+      <Input
+        type="text"
+        placeholder="リポジトリ名を入力してください"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        className="flex-1"
+      />
+      <Button type="submit">検索</Button>
+    </form>
+  );
+}

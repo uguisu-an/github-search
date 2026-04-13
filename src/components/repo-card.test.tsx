@@ -1,4 +1,3 @@
-import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { RepoCard } from "./repo-card";
 import { mockRepo } from "@/test/mocks/github";

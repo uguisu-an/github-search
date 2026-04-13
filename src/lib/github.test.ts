@@ -1,4 +1,3 @@
-import { describe, it, expect } from "vitest";
 import { searchRepositories, getRepository } from "./github";
 import { mockRepo, mockSearchResult } from "@/test/mocks/github";
 

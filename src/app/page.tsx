@@ -18,7 +18,6 @@ export default async function HomePage({ searchParams }: Props) {
 
   return (
     <main className="max-w-2xl mx-auto px-4 py-8 space-y-6">
-      <h1 className="text-2xl font-semibold">GitHub リポジトリ検索</h1>
       <Suspense>
         <SearchInput />
       </Suspense>

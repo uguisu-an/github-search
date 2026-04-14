@@ -15,10 +15,6 @@ export default async function RepoPage({ params }: Props) {
 
   return (
     <main className="max-w-2xl mx-auto px-4 py-8 space-y-6">
-      <Button variant="ghost" asChild>
-        <Link href="/">← トップページへ戻る</Link>
-      </Button>
-
       <div className="flex items-center gap-4">
         <Image
           src={repo.owner.avatar_url}

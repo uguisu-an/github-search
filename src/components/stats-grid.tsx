@@ -6,7 +6,7 @@ type Props = {
 
 const stats = (repo: Repository) => [
   { label: "Star数", value: repo.stargazers_count },
-  { label: "Watcher数", value: repo.watchers_count },
+  { label: "Watcher数", value: repo.subscribers_count },
   { label: "Fork数", value: repo.forks_count },
   { label: "Issue数", value: repo.open_issues_count },
 ];

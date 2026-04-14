@@ -21,7 +21,7 @@ export type Repository = {
   description: string | null;
   language: string | null;
   stargazers_count: number;
-  watchers_count: number;
+  subscribers_count: number;
   forks_count: number;
   open_issues_count: number;
   html_url: string;

@@ -14,7 +14,8 @@ describe("StatsGrid", () => {
   it("数値がカンマ区切りで表示される", () => {
     render(<StatsGrid repo={mockRepo} />);
     // 220000 → "220,000"
-    expect(screen.getAllByText("220,000")).toHaveLength(2); // stars と watchers
+    expect(screen.getByText("220,000")).toBeInTheDocument();
+    expect(screen.getByText("110,000")).toBeInTheDocument();
     expect(screen.getByText("45,000")).toBeInTheDocument();
     expect(screen.getByText("800")).toBeInTheDocument();
   });

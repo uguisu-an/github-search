@@ -11,7 +11,7 @@ export const mockRepo: Repository = {
   description: "The library for web and native user interfaces.",
   language: "JavaScript",
   stargazers_count: 220000,
-  watchers_count: 220000,
+  subscribers_count: 110000,
   forks_count: 45000,
   open_issues_count: 800,
   html_url: "https://github.com/facebook/react",

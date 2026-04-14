@@ -23,8 +23,8 @@ export default async function RepoPage({ params }: Props) {
           height={64}
           className="rounded-full"
         />
-        <div>
-          <h1 className="text-xl font-semibold">{repo.full_name}</h1>
+        <div className="flex-1 min-w-0">
+          <h1 className="text-xl font-semibold truncate">{repo.full_name}</h1>
           {repo.language && (
             <Badge variant="secondary" className="mt-1">
               {repo.language}

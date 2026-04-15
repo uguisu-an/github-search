@@ -10,9 +10,9 @@ type Props = {
 
 export function RepoCard({ repo }: Props) {
   return (
-    <Link href={`/repo/${repo.owner.login}/${repo.name}`}>
+    <Link href={`/repo/${repo.owner.login}/${repo.name}`} className="block">
       <Card className="hover:bg-muted/50 transition-colors cursor-pointer">
-        <CardContent className="flex items-center gap-4 py-4">
+        <CardContent className="flex items-center gap-4">
           <Image
             src={repo.owner.avatar_url}
             alt={repo.owner.login}

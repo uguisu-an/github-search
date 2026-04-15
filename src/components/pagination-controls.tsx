@@ -21,7 +21,7 @@ export function PaginationControls({ currentPage, totalPages }: Props) {
   if (totalPages <= 1) return null;
 
   return (
-    <div className="flex justify-center items-center gap-4 pt-4">
+    <div className="flex justify-center items-center gap-4">
       <Button
         variant="outline"
         onClick={() => goToPage(currentPage - 1)}

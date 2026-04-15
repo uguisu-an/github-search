@@ -11,7 +11,7 @@ export function SearchInput() {
   const [value, setValue] = useState(searchParams.get("q") ?? "");
 
   const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
+    (e: React.SubmitEvent) => {
       e.preventDefault();
       if (!value.trim()) return;
 

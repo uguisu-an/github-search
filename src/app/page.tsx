@@ -17,7 +17,7 @@ export default async function HomePage({ searchParams }: Props) {
     : null;
 
   return (
-    <main className="max-w-2xl mx-auto px-4 py-8 space-y-6">
+    <main className="w-full md:w-xl mx-auto px-4 py-8 space-y-6">
       <Suspense>
         <SearchInput />
       </Suspense>

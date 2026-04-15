@@ -13,7 +13,7 @@ export default async function RepoPage({ params }: Props) {
   const repo = await getRepository(owner, name);
 
   return (
-    <main className="max-w-2xl mx-auto px-4 py-8 space-y-6">
+    <main className="w-full md:w-xl mx-auto px-4 py-8 space-y-6">
       <div className="flex items-center gap-4">
         <Image
           src={repo.owner.avatar_url}

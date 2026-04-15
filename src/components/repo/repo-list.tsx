@@ -1,5 +1,5 @@
-import { RepoCard } from "@/components/repo-card";
-import { PaginationControls } from "@/components/pagination-controls";
+import { RepoCard } from "@/components/repo/repo-card";
+import { PaginationControls } from "@/components/repo/pagination-controls";
 import type { Repository } from "@/lib/github";
 
 const PER_PAGE = 10;

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { SearchInput } from "@/components/search-input";
-import { RepoList } from "@/components/repo-list";
+import { SearchInput } from "@/components/repo/search-input";
+import { RepoList } from "@/components/repo/repo-list";
 import { searchRepositories } from "@/lib/github";
 
 type Props = {

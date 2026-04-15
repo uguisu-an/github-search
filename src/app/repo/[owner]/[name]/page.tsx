@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
-import { StatsGrid } from "@/components/stats-grid";
+import { StatsGrid } from "@/components/repo/stats-grid";
 import { getRepository } from "@/lib/github";
 import { Button } from "@/components/ui/button";
 

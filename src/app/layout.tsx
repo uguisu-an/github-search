@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter, Noto_Sans } from "next/font/google";
+import { Geist_Mono, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Header } from "@/components/shared/header";
 
-const notoSansHeading = Noto_Sans({
+const notoSansJP = Noto_Sans_JP({
   subsets: ["latin"],
-  variable: "--font-heading",
-});
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+  variable: "--font-sans",
 });
 
 const geistMono = Geist_Mono({
@@ -23,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "GitHub Search",
-  description: "Search GitHub repositories quickly and easily.",
+  description: "GitHubリポジトリをすばやく・かんたんに検索。",
 };
 
 export default function RootLayout({
@@ -33,15 +26,13 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="ja"
       className={cn(
         "h-full",
         "antialiased",
-        geistSans.variable,
+        notoSansJP.variable,
         geistMono.variable,
         "font-sans",
-        inter.variable,
-        notoSansHeading.variable,
       )}
     >
       <body className="min-h-full flex flex-col">

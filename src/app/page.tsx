@@ -3,6 +3,7 @@ import { SearchInput } from "@/components/repo/search-input";
 import { RepoList } from "@/components/repo/repo-list";
 import { searchRepositories } from "@/lib/github";
 import Link from "next/link";
+import { SearchExample } from "@/components/repo/search-example";
 
 type Props = {
   searchParams: { q?: string; page?: string };
@@ -39,15 +40,9 @@ export default async function HomePage({ searchParams }: Props) {
               "Python",
               "Rust",
               "Tailwind CSS",
-              "Laravel",
+              "Testing",
             ].map((example) => (
-              <Link
-                key={example}
-                href={`?q=${encodeURIComponent(example)}`}
-                className="px-3 py-2 rounded-lg bg-secondary hover:bg-secondary/80 text-sm transition-colors text-center"
-              >
-                {example}
-              </Link>
+              <SearchExample key={example} example={example} />
             ))}
           </div>
         </div>

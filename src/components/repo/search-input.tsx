@@ -31,6 +31,7 @@ export function SearchInput() {
         type="text"
         placeholder="リポジトリ名を入力してください"
         value={value}
+        aria-label="検索キーワード"
         onChange={(e) => setValue(e.target.value)}
         className="flex-1"
       />

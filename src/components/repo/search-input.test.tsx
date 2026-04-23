@@ -13,7 +13,7 @@ describe("SearchInput", () => {
   it("inputとボタンが表示される", () => {
     render(<SearchInput />);
     expect(
-      screen.getByPlaceholderText("リポジトリ名を入力してください"),
+      screen.getByRole("textbox", { name: "検索キーワード" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "検索" })).toBeInTheDocument();
   });
@@ -23,7 +23,7 @@ describe("SearchInput", () => {
     render(<SearchInput />);
 
     await user.type(
-      screen.getByPlaceholderText("リポジトリ名を入力してください"),
+      screen.getByRole("textbox", { name: "検索キーワード" }),
       "react",
     );
     await user.click(screen.getByRole("button", { name: "検索" }));
@@ -45,7 +45,7 @@ describe("SearchInput", () => {
     render(<SearchInput />);
 
     await user.type(
-      screen.getByPlaceholderText("リポジトリ名を入力してください"),
+      screen.getByRole("textbox", { name: "検索キーワード" }),
       "   ",
     );
     await user.click(screen.getByRole("button", { name: "検索" }));

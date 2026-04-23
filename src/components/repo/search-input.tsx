@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
 export function SearchInput() {
+  // 今はボタンを押して送っているだけなのでRSCでもいいかもしれないが、将来的にリアルタイム処理を入れるかもしれないので一旦RCCのままにする
+
   const router = useRouter();
   const searchParams = useSearchParams();
   const [value, setValue] = useState(searchParams.get("q") ?? "");

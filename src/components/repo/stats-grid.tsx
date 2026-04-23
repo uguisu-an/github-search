@@ -13,7 +13,7 @@ const stats = (repo: Repository) => [
 
 export function StatsGrid({ repo }: Props) {
   return (
-    <div className="grid grid-cols-4 gap-4 text-center">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
       {stats(repo).map(({ label, value }) => (
         <div key={label} className="space-y-1">
           <p className="text-sm text-muted-foreground">{label}</p>

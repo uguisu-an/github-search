@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { StatsGrid } from "@/components/repo/stats-grid";
 import { getRepository } from "@/lib/github";
 import { Button } from "@/components/ui/button";
+import notFound from "@/app/not-found";
 
 type Props = {
   params: { owner: string; name: string };
@@ -10,7 +11,14 @@ type Props = {
 
 export default async function RepoPage({ params }: Props) {
   const { owner, name } = await params;
-  const repo = await getRepository(owner, name);
+  const res = await getRepository(owner, name);
+  if (!res.success) {
+    if (res.error.type === "not_found") {
+      return notFound();
+    }
+    throw new Error(res.error.message);
+  }
+  const repo = res.data;
 
   return (
     <main className="w-full md:w-xl mx-auto px-4 py-8 space-y-6">

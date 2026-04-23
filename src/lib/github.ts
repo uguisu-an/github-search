@@ -41,6 +41,14 @@ export type SearchParams = {
   page?: number;
 };
 
+export type GithubApiError =
+  | { type: "not_found"; resource: string }
+  | { type: "unknown"; message: string };
+
+export type GetRepositoryResult =
+  | { success: true; data: Repository }
+  | { success: false; error: GithubApiError };
+
 // --- fetch関数 ---
 
 export async function searchRepositories(
@@ -70,15 +78,27 @@ export async function searchRepositories(
 export async function getRepository(
   owner: string,
   name: string,
-): Promise<Repository> {
+): Promise<GetRepositoryResult> {
   const res = await fetch(`${GITHUB_API}/repos/${owner}/${name}`, {
     headers,
     next: { revalidate: 60 },
   });
 
   if (!res.ok) {
-    throw new Error(`GitHub API error: ${res.status}`);
+    if (res.status === 404) {
+      return {
+        success: false,
+        error: { type: "not_found", resource: "Repository" },
+      };
+    }
+    return {
+      success: false,
+      error: { type: "unknown", message: `GitHub API error: ${res.status}` },
+    };
   }
 
-  return res.json();
+  return {
+    success: true,
+    data: await res.json(),
+  };
 }
